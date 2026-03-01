@@ -1,0 +1,18 @@
+{
+  "assignments": [
+    {
+      "id": "as_002",
+      "label": "TX-127",
+      "status": "OPEN",
+      "clients": ["Samsung", "ShipCo"],
+      "shipment_count": 1
+    },
+    {
+      "id": "as_123",
+      "label": "TX-128",
+      "status": "OPEN",
+      "clients": ["Samsung", "ShipCo"],
+      "shipment_count": 1
+    }
+  ]
+}

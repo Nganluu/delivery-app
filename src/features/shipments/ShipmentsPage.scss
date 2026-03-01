@@ -1,0 +1,46 @@
+.shipments-page {
+  &__not-found {
+    padding: 24px;
+  }
+
+  &__not-found-title {
+    margin-bottom: 8px;
+  }
+
+  &__not-found-text {
+    margin-bottom: 16px;
+  }
+
+  &__back-link {
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  &__button-bar {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+    padding: 16px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  &__content {
+    padding: 24px;
+  }
+
+  &__title {
+    margin-bottom: 8px;
+  }
+
+  &__empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background-color: #fafafa;
+  }
+
+  &__empty-text {
+    text-align: center;
+  }
+}

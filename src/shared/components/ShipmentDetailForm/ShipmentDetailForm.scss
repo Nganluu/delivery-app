@@ -1,0 +1,52 @@
+.shipment-detail-form {
+  &__form {
+    padding: 24px;
+  }
+
+  &__grid-container {
+    margin-top: 16px;
+  }
+
+  &__typography {
+    font-weight: 500;
+    text-align: left;
+  }
+
+  &__text-field {
+    width: 100%;
+
+    .MuiOutlinedInput-root {
+      border-radius: 100px;
+    }
+
+    .MuiPickersOutlinedInput-root {
+      border-radius: 100px;
+    }
+  }
+
+  &__form-control {
+    .MuiOutlinedInput-root {
+      border-radius: 100px;
+    }
+  }
+
+  &__select {
+    text-align: left;
+
+    .MuiOutlinedInput-root {
+      border-radius: 100px;
+    }
+
+    .MuiSelect-select {
+      text-align: left;
+    }
+  }
+
+  &__menu-item {
+    text-align: left;
+  }
+
+  &__submit-button {
+    margin-top: 16px;
+  }
+}
