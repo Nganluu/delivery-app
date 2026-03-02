@@ -41,7 +41,7 @@ const Header: React.FC = () => {
           </Button>
           <Button
             component={Link}
-            to="/shipment"
+            to="/assignment"
             sx={{
               color: "#007bff",
               textDecoration: "none",

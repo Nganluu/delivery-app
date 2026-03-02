@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import App from "../App";
 import { ShipmentsPage, CreateShipmentPage } from "../features/shipments";
+import { AssignmentsPage } from "../features/assignments";
 
 export const router = createBrowserRouter([
   {
@@ -22,6 +23,10 @@ export const router = createBrowserRouter([
       {
         path: "shipment/:id",
         element: <ShipmentsPage />,
+      },
+      {
+        path: "assignment",
+        element: <AssignmentsPage />,
       },
     ],
   },

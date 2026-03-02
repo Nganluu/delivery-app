@@ -1,0 +1,69 @@
+.assignments-sidebar {
+  &__container {
+    padding: 0;
+    color: #666;
+  }
+
+  &__accordion {
+    min-height: 56px;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #666;
+
+    &.Mui-expanded {
+      min-height: 56px;
+    }
+  }
+
+  &__status-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    color: #666;
+  }
+
+  &__accordion-details {
+    padding: 0;
+    color: #666;
+  }
+
+  &__list {
+    padding-top: 0;
+    padding-bottom: 0;
+    color: #666;
+  }
+
+  &__list-item-button {
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    color: #666;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  &__divider {
+    margin-left: 0 !important;
+    color: #666;
+  }
+
+  &__secondary-container {
+    color: #666;
+  }
+
+  &__client-text {
+    font-size: 0.875rem;
+    color: #666;
+    display: block;
+  }
+
+  &__eta-text {
+    font-size: 0.75rem;
+    color: #666;
+  }
+}

@@ -1,5 +1,5 @@
 import type { Assignment } from "./types/assignment.types";
-import assignmentsData from "./mock-data/assignments.json";
+import assignmentsData from "../../assignments.json";
 
 export class AssignmentService {
   private static assignments: Assignment[] =
