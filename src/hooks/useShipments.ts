@@ -90,3 +90,31 @@ export const useCreateShipment = () => {
     },
   });
 };
+
+export const useEditShipment = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: Partial<Shipment>;
+    }) => {
+      const result = await ShipmentService.editShipment(id, data);
+      if (!result) {
+        return Promise.reject(new Error("Failed to edit shipment"));
+      }
+      return result;
+    },
+    onSuccess: (updatedShipment) => {
+      queryClient.invalidateQueries({ queryKey: shipmentsKeys.all });
+      if (updatedShipment?.id) {
+        queryClient.invalidateQueries({
+          queryKey: shipmentsKeys.detail(updatedShipment.id),
+        });
+      }
+    },
+  });
+};

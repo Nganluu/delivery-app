@@ -130,8 +130,6 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
 
   const validateDeliveryByDate = () => (value: dayjs.Dayjs | null) => {
     if (!value) return "Delivery by date is required";
-    if (value.isBefore(dayjs()))
-      return "Delivery by date must be in the future";
     if (value.isBefore(arrivalDate))
       return "Delivery by date must be after arrival date";
     return true;

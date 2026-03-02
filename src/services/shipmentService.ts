@@ -78,6 +78,28 @@ export class ShipmentService {
     }
   }
 
+  static async editShipment(
+    id: string,
+    shipmentData: Partial<Shipment>,
+  ): Promise<Shipment | undefined> {
+    try {
+      const response = await api.patch(
+        API_ROUTES.SHIPMENTS.BY_ID(id),
+        shipmentData,
+      );
+      const updated: Shipment = response.data;
+
+      this.shipments = this.shipments.map((shipment) =>
+        shipment.id === id ? { ...shipment, ...updated } : shipment,
+      );
+
+      return updated;
+    } catch (error) {
+      logger.error("Error updating shipment:", error);
+      return undefined;
+    }
+  }
+
   static async deleteShipment(id: string): Promise<Shipment | undefined> {
     try {
       const response = await api.delete(API_ROUTES.SHIPMENTS.BY_ID(id));

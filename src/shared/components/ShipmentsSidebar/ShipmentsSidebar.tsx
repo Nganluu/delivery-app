@@ -96,7 +96,9 @@ const ShipmentsSidebar: React.FC = () => {
                 <React.Fragment key={shipment.id}>
                   <ListItem disablePadding>
                     <ListItemButton
-                      onClick={() => handleShipmentClick(shipment.id)}
+                      onClick={() =>
+                        shipment.id && handleShipmentClick(shipment.id)
+                      }
                       className="shipments-sidebar__list-item-button"
                     >
                       <Box

@@ -8,7 +8,9 @@ import { logger } from "../../shared/utils";
 import {
   useShipmentById,
   useDeleteShipmentById,
+  useEditShipment,
 } from "../../hooks/useShipments";
+import { formatShipmentFormData } from "../../shared/utils/shipmentHelpers";
 
 const ShipmentsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -21,9 +23,24 @@ const ShipmentsPage: React.FC = () => {
 
   const { mutate: deleteShipment, isPending: isDeleting } =
     useDeleteShipmentById();
+  const { mutate: editShipment } = useEditShipment();
 
   const handleFormSubmit = (data: any) => {
     logger.log("Updating shipment:", data);
+    const formattedData = formatShipmentFormData(data);
+    if (!id) return;
+    editShipment(
+      { id, data: formattedData },
+      {
+        onSuccess: (updated) => {
+          logger.log("Shipment updated successfully:", updated);
+          navigate(`/shipment/${updated.id}`);
+        },
+        onError: () => {
+          setIsErrorModalOpen(true);
+        },
+      },
+    );
   };
 
   const handleCreateShipment = () => {

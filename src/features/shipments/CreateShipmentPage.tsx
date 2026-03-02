@@ -6,7 +6,7 @@ import { ConfirmationModal, ShipmentDetailForm } from "../../shared/components";
 import "./ShipmentsPage.scss";
 import { useCreateShipment } from "../../hooks/useShipments";
 import type { ShipmentDetailFormData } from "../../shared/components/ShipmentDetailForm/ShipmentDetailForm.types";
-import type { Shipment, ShipmentStatus } from "../../services";
+import { formatShipmentFormData } from "../../shared/utils/shipmentHelpers";
 
 const CreateShipmentPage: React.FC = () => {
   const navigate = useNavigate();
@@ -14,34 +14,15 @@ const CreateShipmentPage: React.FC = () => {
   const { mutate: createShipment } = useCreateShipment();
 
   const handleFormSubmit = (data: ShipmentDetailFormData) => {
-    const formattedData = formatFormData(data);
+    const formattedData = formatShipmentFormData(data);
     createShipment(formattedData, {
       onSuccess: (created) => {
         navigate(`/shipment/${created.id}`);
       },
-      onError: (error) => {
+      onError: () => {
         setIsErrorModalOpen(true);
       },
     });
-  };
-
-  const formatFormData = (data: ShipmentDetailFormData): Shipment => {
-    return {
-      label: data.label,
-      lat: data.lat,
-      lng: data.lng,
-      assignment_id: data.assignmentId,
-      client_name: data.clientName,
-      arrival_date: data.arrivalDate
-        ? data.arrivalDate.toISOString()
-        : new Date().toISOString(),
-      delivery_by_date: data.deliveryByDate
-        ? data.deliveryByDate.toISOString()
-        : new Date().toISOString(),
-      warehouse_id: data.warehouseId,
-      eta: new Date().toISOString(),
-      status: data.status as ShipmentStatus,
-    };
   };
 
   const handleCancel = () => {
