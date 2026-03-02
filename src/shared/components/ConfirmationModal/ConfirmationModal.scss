@@ -37,9 +37,11 @@
   &__confirm-button {
     min-width: 80px;
   }
+  .MuiDialogActions-root {
+    padding: 24px;
+  }
 }
 
-// Responsive design
 @media (max-width: 600px) {
   .confirmation-modal {
     &__title,

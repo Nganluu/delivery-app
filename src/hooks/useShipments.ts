@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ShipmentService } from "../services";
 import type {
   Shipment,
@@ -54,4 +54,19 @@ export const useShipmentById = (id: string | undefined) => {
     shipment: query.data,
     ...query,
   };
+};
+
+export const useDeleteShipmentById = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+        const result = await ShipmentService.deleteShipment(id)
+        if(result) return Promise.resolve(result);
+        else return Promise.reject(new Error("Failed to delete shipment"));
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: shipmentsKeys.all });
+    },
+  });
 };

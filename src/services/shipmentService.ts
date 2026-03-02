@@ -74,10 +74,14 @@ export class ShipmentService {
     return newShipment;
   }
 
-  static deleteShipment(id: string): boolean {
-    const initialLength = this.shipments.length;
-    this.shipments = this.shipments.filter((shipment) => shipment.id !== id);
-    return this.shipments.length < initialLength;
+  static async deleteShipment(id: string): Promise<Shipment | undefined> {
+    try {
+      const response = await api.delete(API_ROUTES.SHIPMENTS.BY_ID(id));
+      return response.data;
+    } catch (error) {
+      logger.error("Error fetching shipment by ID:", error);
+      return undefined;
+    }
   }
 }
 
