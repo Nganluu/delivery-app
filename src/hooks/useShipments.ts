@@ -3,6 +3,7 @@ import { ShipmentService } from "../services";
 import type {
   Shipment,
   ShipmentResponse,
+  Status,
 } from "../services/types/shipment.types";
 
 export const shipmentsKeys = {
@@ -12,6 +13,7 @@ export const shipmentsKeys = {
   detail: (id: string) => ["shipments", "detail", id] as const,
   search: (keyword: string, page: number, perPage: number) =>
     ["shipments", "search", keyword, page, perPage] as const,
+  statuses: ["shipments", "statuses"] as const,
 };
 
 type UseShipmentsParams = {
@@ -117,4 +119,16 @@ export const useEditShipment = () => {
       }
     },
   });
+};
+
+export const useStatuses = () => {
+  const query = useQuery<Status[] | []>({
+    queryKey: shipmentsKeys.statuses,
+    queryFn: ShipmentService.getAllStatuses,
+  });
+
+  return {
+    statuses: query.data ?? [],
+    ...query,
+  };
 };

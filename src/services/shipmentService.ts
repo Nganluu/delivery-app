@@ -9,8 +9,6 @@ import { logger } from "../shared/utils";
 
 export class ShipmentService {
   private static shipments: Shipment[] = shipmentsData.shipments as Shipment[];
-  private static statuses: Status[] = (shipmentsData as any)
-    .statuses as Status[];
 
   static async getAllShipments(
     page: number = 1,
@@ -49,9 +47,14 @@ export class ShipmentService {
     }
   }
 
-  static async getAllStatuses(): Promise<Status[]> {
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    return this.statuses;
+  static async getAllStatuses(): Promise<Status[] | []> {
+    try {
+      const response = await api.get(API_ROUTES.STATUSES.BASE);
+      return response.data;
+    } catch (error) {
+      logger.error("Error fetching shipment statuses:", error);
+      return [];
+    }
   }
 
   static async getShipmentById(id: string): Promise<Shipment | undefined> {

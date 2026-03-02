@@ -15,12 +15,9 @@ import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
-import type { Shipment, Status } from "../../../services/types/shipment.types";
-import {
-  ShipmentStatus,
-  ShipmentService,
-  AssignmentService,
-} from "../../../services";
+import type { Shipment } from "../../../services/types/shipment.types";
+import { ShipmentStatus, AssignmentService } from "../../../services";
+import { useStatuses } from "../../../hooks/useShipments";
 import { Maps } from "../../components";
 import "./ShipmentDetailForm.scss";
 import { ShipmentHelpers } from "../../utils";
@@ -37,8 +34,7 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
 }) => {
   const assignments = AssignmentService.getAllAssignments();
   const [assignmentSelectOpen, setAssignmentSelectOpen] = useState(false);
-  const [statuses, setStatuses] = useState<Status[]>([]);
-  const [statusesLoading, setStatusesLoading] = useState(true);
+  const { statuses, isLoading: statusesLoading } = useStatuses();
   const isFirstRender = useRef(true);
 
   const getFormValues = (shipment?: Shipment): ShipmentDetailFormData => ({
@@ -91,22 +87,6 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
     }
     setAssignmentValueByStatus(status);
   }, [status]);
-
-  useEffect(() => {
-    const fetchStatuses = async () => {
-      try {
-        setStatusesLoading(true);
-        const fetchedStatuses = await ShipmentService.getAllStatuses();
-        setStatuses(fetchedStatuses);
-      } catch (error) {
-        console.error("Failed to fetch statuses:", error);
-      } finally {
-        setStatusesLoading(false);
-      }
-    };
-
-    fetchStatuses();
-  }, []);
 
   const handleResetFormValue = () => {
     reset(getFormValues(shipment));
