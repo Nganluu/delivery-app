@@ -1,0 +1,57 @@
+import { useQuery } from "@tanstack/react-query";
+import { ShipmentService } from "../services";
+import type {
+  Shipment,
+  ShipmentResponse,
+} from "../services/types/shipment.types";
+
+export const shipmentsKeys = {
+  all: ["shipments"] as const,
+  list: (page: number, perPage: number) =>
+    ["shipments", "list", page, perPage] as const,
+  detail: (id: string) => ["shipments", "detail", id] as const,
+  search: (keyword: string, page: number, perPage: number) =>
+    ["shipments", "search", keyword, page, perPage] as const,
+};
+
+type UseShipmentsParams = {
+  page?: number;
+  perPage?: number;
+  keyword?: string;
+};
+
+export const useShipments = ({
+  page = 1,
+  perPage = 25,
+  keyword,
+}: UseShipmentsParams = {}) => {
+  const hasKeyword = Boolean(keyword && keyword.trim());
+
+  const query = useQuery<ShipmentResponse>({
+    queryKey: hasKeyword
+      ? shipmentsKeys.search(keyword!, page, perPage)
+      : shipmentsKeys.list(page, perPage),
+    queryFn: () => ShipmentService.getAllShipments(page, perPage, keyword),
+  });
+
+  return {
+    shipments: query.data?.shipments ?? [],
+    pages: query.data?.pages ?? 0,
+    currentPage: query.data?.current_page ?? 0,
+    totalItems: query.data?.total_items ?? 0,
+    ...query,
+  };
+};
+
+export const useShipmentById = (id: string | undefined) => {
+  const query = useQuery<Shipment | undefined>({
+    queryKey: id ? shipmentsKeys.detail(id) : ["shipments", "detail", "unknown"],
+    queryFn: () => (id ? ShipmentService.getShipmentById(id) : Promise.resolve(undefined)),
+    enabled: Boolean(id),
+  });
+
+  return {
+    shipment: query.data,
+    ...query,
+  };
+};

@@ -28,3 +28,10 @@ export interface Shipment {
 export interface ShipmentData {
   shipments: Shipment[];
 }
+
+export interface ShipmentResponse {
+  shipments: Shipment[];
+  pages: number;
+  current_page: number;
+  total_items: number;
+}

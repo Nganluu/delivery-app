@@ -1,14 +1,12 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Typography, Button } from "@mui/material";
-import { ShipmentService } from "../../services";
-import { SidebarLayout, MainLayout } from "../../layouts";
-import { ShipmentsSidebar, ShipmentDetailForm } from "../../shared/components";
+import { ShipmentsLayout } from "../../layouts";
+import { ShipmentDetailForm } from "../../shared/components";
 import "./ShipmentsPage.scss";
 
 const CreateShipmentPage: React.FC = () => {
   const navigate = useNavigate();
-  const shipments = ShipmentService.getAllShipments();
 
   const handleFormSubmit = (data: any) => {
     console.log("Creating new shipment:", data);
@@ -20,17 +18,7 @@ const CreateShipmentPage: React.FC = () => {
   };
 
   return (
-    <MainLayout
-      sidebarWidth={350}
-      sidebar={
-        <SidebarLayout
-          title="Shipments"
-          subtitle={`${shipments.length} total shipments`}
-        >
-          <ShipmentsSidebar shipments={shipments} />
-        </SidebarLayout>
-      }
-    >
+    <ShipmentsLayout>
       <Box className="shipments-page__button-bar">
         <Button variant="outlined" onClick={handleCancel} size="small">
           Back to Shipments
@@ -40,8 +28,8 @@ const CreateShipmentPage: React.FC = () => {
         <Typography variant="h6" gutterBottom>
           Create New Shipment
         </Typography>
-        <ShipmentDetailForm 
-          onSubmit={handleFormSubmit} 
+        <ShipmentDetailForm
+          onSubmit={handleFormSubmit}
           requiredFields={{
             clientName: true,
             label: true,
@@ -50,11 +38,11 @@ const CreateShipmentPage: React.FC = () => {
             arrivalDate: true,
             deliveryByDate: true,
             lat: true,
-            lng: true
+            lng: true,
           }}
         />
       </Box>
-    </MainLayout>
+    </ShipmentsLayout>
   );
 };
 

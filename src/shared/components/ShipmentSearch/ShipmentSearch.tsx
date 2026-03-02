@@ -1,80 +1,44 @@
-import React, { useState, useCallback, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { TextField, InputAdornment, IconButton, Box, CircularProgress } from "@mui/material";
 import { Search, Clear } from "@mui/icons-material";
-import type { Shipment } from "../../../services/types/shipment.types";
-import { ShipmentService } from "../../../services";
+import { useDebounce } from "../../../hooks/useDebounce";
 import "./ShipmentSearch.scss";
 
 interface ShipmentSearchProps {
-  shipments: Shipment[];
-  onSearchResults: (filteredShipments: Shipment[]) => void;
+  keyword: string;
+  onKeywordChange: (keyword: string) => void;
+  isLoading?: boolean;
+  onPageReset?: () => void;
   placeholder?: string;
   className?: string;
   debounceMs?: number;
 }
 
 const ShipmentSearch: React.FC<ShipmentSearchProps> = ({
-  shipments,
-  onSearchResults,
+  keyword,
+  onKeywordChange,
+  isLoading = false,
+  onPageReset,
   placeholder = "Search by label or client name...",
   className,
   debounceMs = 300,
 }) => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const debounceRef = useRef<number | null>(null);
-
-  const performSearch = useCallback(
-    async (term: string) => {
-      setIsLoading(true);
-      try {
-        if (!term.trim()) {
-          onSearchResults(shipments);
-          return;
-        }
-
-        const filteredShipments = await ShipmentService.searchShipmentsByKeyword(term);
-        onSearchResults(filteredShipments);
-      } catch (error) {
-        console.error("Search failed:", error);
-        onSearchResults([]);
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [shipments, onSearchResults],
-  );
-
-  const debouncedSearch = useCallback(
-    (term: string) => {
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current);
-      }
-
-      debounceRef.current = setTimeout(() => {
-        performSearch(term);
-      }, debounceMs);
-    },
-    [performSearch, debounceMs],
-  );
+  const [searchTerm, setSearchTerm] = useState(keyword);
+  const debouncedSearchTerm = useDebounce(searchTerm, debounceMs);
 
   useEffect(() => {
-    return () => {
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current);
-      }
-    };
-  }, []);
+    onKeywordChange(debouncedSearchTerm);
+  }, [debouncedSearchTerm, onKeywordChange, onPageReset]);
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setSearchTerm(value);
-    debouncedSearch(value);
+    if (onPageReset) onPageReset();
   };
 
   const handleClear = () => {
     setSearchTerm("");
-    debouncedSearch("");
+    if (onPageReset) onPageReset();
   };
 
   return (

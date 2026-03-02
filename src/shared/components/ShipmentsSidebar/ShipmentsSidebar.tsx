@@ -11,33 +11,45 @@ import {
   AccordionSummary,
   AccordionDetails,
   Divider,
+  Pagination,
 } from "@mui/material";
 import type { Shipment } from "../../../services/types/shipment.types";
 import { ShipmentStatus } from "../../../services";
 import { ShipmentHelpers } from "../../utils";
 import ShipmentSearch from "../ShipmentSearch";
+import { useShipments } from "../../../hooks/useShipments";
 import "./ShipmentsSidebar.scss";
 
-interface ShipmentsSidebarProps {
-  shipments: Shipment[];
-}
-
-const ShipmentsSidebar: React.FC<ShipmentsSidebarProps> = ({ shipments }) => {
+const ShipmentsSidebar: React.FC = () => {
   const navigate = useNavigate();
-  const [filteredShipments, setFilteredShipments] = useState<Shipment[]>(shipments);
+  const [keyword, setKeyword] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const perPage = 10;
 
-  const handleSearchResults = (searchResults: Shipment[]) => {
-    setFilteredShipments(searchResults);
-  };
+  const {
+    shipments,
+  totalItems,
+  isLoading,
+  } = useShipments({
+    page: currentPage,
+    perPage,
+    keyword,
+  });
+
+  const [filteredShipments, setFilteredShipments] = useState<Shipment[]>(shipments);
 
   useEffect(() => {
     setFilteredShipments(shipments);
   }, [shipments]);
 
+  const filterShipmentsByStatus = (status: ShipmentStatus): Shipment[] => {
+    return filteredShipments?.filter((shipment) => shipment.status === status);
+  };
+
   const shipmentsByStatus = {
-    OPEN: filteredShipments.filter((s) => s.status === ShipmentStatus.OPEN),
-    IN_TRANSIT: filteredShipments.filter((s) => s.status === ShipmentStatus.IN_TRANSIT),
-    DELIVERED: filteredShipments.filter((s) => s.status === ShipmentStatus.DELIVERED),
+    OPEN: filterShipmentsByStatus(ShipmentStatus.OPEN),
+    IN_TRANSIT: filterShipmentsByStatus(ShipmentStatus.IN_TRANSIT),
+    DELIVERED: filterShipmentsByStatus(ShipmentStatus.DELIVERED),
   };
 
   const handleShipmentClick = (shipmentId: string) => {
@@ -61,8 +73,9 @@ const ShipmentsSidebar: React.FC<ShipmentsSidebarProps> = ({ shipments }) => {
     <Box className="shipments-sidebar__container">
       <Box className="shipments-sidebar__search-container">
         <ShipmentSearch
-          shipments={shipments}
-          onSearchResults={handleSearchResults}
+          keyword={keyword}
+          onKeywordChange={setKeyword}
+          onPageReset={() => setCurrentPage(1)}
           placeholder="Search shipments..."
         />
       </Box>
@@ -127,6 +140,16 @@ const ShipmentsSidebar: React.FC<ShipmentsSidebarProps> = ({ shipments }) => {
           </AccordionDetails>
         </Accordion>
       ))}
+      <Box sx={{ display: "flex", justifyContent: "center", mt: 2, mb: 2 }}>
+        <Pagination
+          count={Math.ceil(totalItems / perPage) || 1}
+          page={currentPage}
+          onChange={(_, page) => setCurrentPage(page)}
+          disabled={isLoading}
+          color="primary"
+          size="small"
+        />
+      </Box>
     </Box>
   );
 };
