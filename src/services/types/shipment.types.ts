@@ -12,7 +12,7 @@ export interface Status {
 }
 
 export interface Shipment {
-  id: string;
+  id?: string;
   client_name: string;
   label: string;
   status: ShipmentStatus;

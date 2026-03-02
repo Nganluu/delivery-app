@@ -62,7 +62,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           </IconButton>
         </Box>
       </DialogTitle>
-      
+
       <DialogContent className="confirmation-modal__content">
         {typeof content === "string" ? (
           <Typography variant="body1">{content}</Typography>
@@ -70,7 +70,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           content
         )}
       </DialogContent>
-      
+
       <DialogActions className="confirmation-modal__actions">
         <Button
           onClick={onCancel}

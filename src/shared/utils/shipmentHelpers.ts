@@ -1,4 +1,7 @@
-import { ShipmentStatus, type Shipment } from "../../services/types/shipment.types";
+import {
+  ShipmentStatus,
+  type Shipment,
+} from "../../services/types/shipment.types";
 
 export class ShipmentHelpers {
   static getStatusColor(status: Shipment["status"]): string {

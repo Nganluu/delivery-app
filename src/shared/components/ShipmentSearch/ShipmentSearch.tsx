@@ -1,5 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { TextField, InputAdornment, IconButton, Box, CircularProgress } from "@mui/material";
+import {
+  TextField,
+  InputAdornment,
+  IconButton,
+  Box,
+  CircularProgress,
+} from "@mui/material";
 import { Search, Clear } from "@mui/icons-material";
 import { useDebounce } from "../../../hooks/useDebounce";
 import "./ShipmentSearch.scss";
@@ -55,7 +61,10 @@ const ShipmentSearch: React.FC<ShipmentSearchProps> = ({
           startAdornment: (
             <InputAdornment position="start">
               {isLoading ? (
-                <CircularProgress size={20} className="shipment-search__loading-icon" />
+                <CircularProgress
+                  size={20}
+                  className="shipment-search__loading-icon"
+                />
               ) : (
                 <Search className="shipment-search__search-icon" />
               )}

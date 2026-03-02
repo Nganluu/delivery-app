@@ -12,12 +12,9 @@ const ShipmentsLayout: React.FC<ShipmentsLayoutProps> = ({ children }) => {
     <MainLayout
       sidebarWidth={350}
       sidebar={
-        <SidebarLayout
-          title="Shipments"
-      subtitle="Shipments list"
-    >
-      <ShipmentsSidebar />
-    </SidebarLayout>
+        <SidebarLayout title="Shipments" subtitle="Shipments list">
+          <ShipmentsSidebar />
+        </SidebarLayout>
       }
     >
       {children}

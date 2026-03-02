@@ -45,8 +45,11 @@ export const useShipments = ({
 
 export const useShipmentById = (id: string | undefined) => {
   const query = useQuery<Shipment | undefined>({
-    queryKey: id ? shipmentsKeys.detail(id) : ["shipments", "detail", "unknown"],
-    queryFn: () => (id ? ShipmentService.getShipmentById(id) : Promise.resolve(undefined)),
+    queryKey: id
+      ? shipmentsKeys.detail(id)
+      : ["shipments", "detail", "unknown"],
+    queryFn: () =>
+      id ? ShipmentService.getShipmentById(id) : Promise.resolve(undefined),
     enabled: Boolean(id),
   });
 
@@ -61,9 +64,26 @@ export const useDeleteShipmentById = () => {
 
   return useMutation({
     mutationFn: async (id: string) => {
-        const result = await ShipmentService.deleteShipment(id)
-        if(result) return Promise.resolve(result);
-        else return Promise.reject(new Error("Failed to delete shipment"));
+      const result = await ShipmentService.deleteShipment(id);
+      if (result) return Promise.resolve(result);
+      else return Promise.reject(new Error("Failed to delete shipment"));
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: shipmentsKeys.all });
+    },
+  });
+};
+
+export const useCreateShipment = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (shipment: Shipment) => {
+      const result = await ShipmentService.createShipment(shipment);
+      if (!result) {
+        return Promise.reject(new Error("Failed to create shipment"));
+      }
+      return result;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: shipmentsKeys.all });

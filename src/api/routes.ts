@@ -1,12 +1,12 @@
 export const API_ROUTES = {
   SHIPMENTS: {
-    BASE: '/shipments',
+    BASE: "/shipments",
     BY_ID: (id: string) => `/shipments/${id}`,
   },
   STATUSES: {
-    BASE: '/statuses',
+    BASE: "/statuses",
   },
   ASSIGNMENTS: {
-    BASE: '/assignments',
+    BASE: "/assignments",
   },
 } as const;

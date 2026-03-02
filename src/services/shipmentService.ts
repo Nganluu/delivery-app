@@ -64,14 +64,18 @@ export class ShipmentService {
     }
   }
 
-  static createShipment(shipmentData: Omit<Shipment, "id">): Shipment {
-    const newShipment: Shipment = {
-      ...shipmentData,
-      id: `shipment-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-    };
-
-    this.shipments.push(newShipment);
-    return newShipment;
+  static async createShipment(
+    shipmentData: Shipment,
+  ): Promise<Shipment | undefined> {
+    try {
+      const response = await api.post(API_ROUTES.SHIPMENTS.BASE, shipmentData);
+      const created: Shipment = response.data;
+      this.shipments = [created, ...this.shipments];
+      return created;
+    } catch (error) {
+      logger.error("Error creating shipment:", error);
+      return undefined;
+    }
   }
 
   static async deleteShipment(id: string): Promise<Shipment | undefined> {

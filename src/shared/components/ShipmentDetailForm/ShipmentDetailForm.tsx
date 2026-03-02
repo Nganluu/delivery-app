@@ -16,42 +16,18 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
 import type { Shipment, Status } from "../../../services/types/shipment.types";
-import { ShipmentStatus, ShipmentService, AssignmentService } from "../../../services";
+import {
+  ShipmentStatus,
+  ShipmentService,
+  AssignmentService,
+} from "../../../services";
 import { Maps } from "../../components";
 import "./ShipmentDetailForm.scss";
 import { ShipmentHelpers } from "../../utils";
-
-interface ShipmentDetailFormData {
-  clientName: string;
-  label: string;
-  status: string;
-  assignmentId: string;
-  warehouseId: string;
-  arrivalDate: dayjs.Dayjs | null;
-  deliveryByDate: dayjs.Dayjs | null;
-  lat: number;
-  lng: number;
-}
-
-interface FieldConfig {
-  clientName?: boolean;
-  label?: boolean;
-  status?: boolean;
-  assignmentId?: boolean;
-  warehouseId?: boolean;
-  arrivalDate?: boolean;
-  deliveryByDate?: boolean;
-  lat?: boolean;
-  lng?: boolean;
-  location?: boolean;
-}
-
-interface ShipmentDetailFormProps {
-  onSubmit: (data: ShipmentDetailFormData) => void;
-  shipment?: Shipment;
-  requiredFields?: FieldConfig;
-  disabledFields?: FieldConfig;
-}
+import type {
+  ShipmentDetailFormData,
+  ShipmentDetailFormProps,
+} from "./ShipmentDetailForm.types";
 
 const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
   onSubmit,
@@ -71,9 +47,7 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
     status: shipment?.status || ShipmentStatus.OPEN,
     assignmentId: shipment?.assignment_id || "",
     warehouseId: shipment?.warehouse_id || "",
-    arrivalDate: shipment?.arrival_date
-      ? dayjs(shipment.arrival_date)
-      : null,
+    arrivalDate: shipment?.arrival_date ? dayjs(shipment.arrival_date) : null,
     deliveryByDate: shipment?.delivery_by_date
       ? dayjs(shipment.delivery_by_date)
       : null,
@@ -125,7 +99,7 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
         const fetchedStatuses = await ShipmentService.getAllStatuses();
         setStatuses(fetchedStatuses);
       } catch (error) {
-        console.error('Failed to fetch statuses:', error);
+        console.error("Failed to fetch statuses:", error);
       } finally {
         setStatusesLoading(false);
       }
@@ -156,16 +130,15 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
 
   const validateDeliveryByDate = () => (value: dayjs.Dayjs | null) => {
     if (!value) return "Delivery by date is required";
-    if (value.isBefore(dayjs())) return "Delivery by date must be in the future";
-    if (value.isBefore(arrivalDate)) return "Delivery by date must be after arrival date";
+    if (value.isBefore(dayjs()))
+      return "Delivery by date must be in the future";
+    if (value.isBefore(arrivalDate))
+      return "Delivery by date must be after arrival date";
     return true;
   };
 
   const validateAssignmentId = (value: string) => {
-    if (
-      status !== ShipmentStatus.OPEN &&
-      (!value || value === "")
-    ) {
+    if (status !== ShipmentStatus.OPEN && (!value || value === "")) {
       return "Please select an assignment";
     }
     return true;
@@ -258,9 +231,7 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
                     className="shipment-detail-form__select"
                   >
                     {statusesLoading ? (
-                      <MenuItem disabled>
-                        Loading statuses...
-                      </MenuItem>
+                      <MenuItem disabled>Loading statuses...</MenuItem>
                     ) : (
                       statuses.map((status) => (
                         <MenuItem
@@ -268,7 +239,9 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
                           value={status.id}
                           className="shipment-detail-form__menu-item"
                         >
-                          {ShipmentHelpers.getStatusLabel(status.id as ShipmentStatus)}
+                          {ShipmentHelpers.getStatusLabel(
+                            status.id as ShipmentStatus,
+                          )}
                         </MenuItem>
                       ))
                     )}
@@ -467,9 +440,10 @@ const ShipmentDetailForm: React.FC<ShipmentDetailFormProps> = ({
               lng={currentLng || -122.4194}
               height={300}
               markerTitle={shipment?.label || "New Shipment"}
-              popupContent={shipment 
-                ? `${shipment.client_name} - ${shipment.label}` 
-                : "New Shipment Location"
+              popupContent={
+                shipment
+                  ? `${shipment.client_name} - ${shipment.label}`
+                  : "New Shipment Location"
               }
               draggable={!disabledFields.location}
               onDragEnd={onMapDragEnd}

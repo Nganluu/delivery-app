@@ -26,17 +26,14 @@ const ShipmentsSidebar: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const perPage = 10;
 
-  const {
-    shipments,
-  totalItems,
-  isLoading,
-  } = useShipments({
+  const { shipments, totalItems, isLoading } = useShipments({
     page: currentPage,
     perPage,
     keyword,
   });
 
-  const [filteredShipments, setFilteredShipments] = useState<Shipment[]>(shipments);
+  const [filteredShipments, setFilteredShipments] =
+    useState<Shipment[]>(shipments);
 
   useEffect(() => {
     setFilteredShipments(shipments);
@@ -103,28 +100,28 @@ const ShipmentsSidebar: React.FC = () => {
                       className="shipments-sidebar__list-item-button"
                     >
                       <Box
-                            component="span"
-                            className="shipments-sidebar__secondary-container"
-                          >
-                            <Typography
-                              variant="body2"
-                              className="shipments-sidebar__client-text"
-                            >
-                              {shipment.label}
-                            </Typography>
-                            <Typography
-                              variant="body2"
-                              className="shipments-sidebar__client-text"
-                            >
-                              {shipment.client_name}
-                            </Typography>
-                            <Typography
-                              variant="caption"
-                              className="shipments-sidebar__eta-text"
-                            >
-                              ETA: {ShipmentHelpers.formatDate(shipment.eta)}
-                            </Typography>
-                          </Box>
+                        component="span"
+                        className="shipments-sidebar__secondary-container"
+                      >
+                        <Typography
+                          variant="body2"
+                          className="shipments-sidebar__client-text"
+                        >
+                          {shipment.label}
+                        </Typography>
+                        <Typography
+                          variant="body2"
+                          className="shipments-sidebar__client-text"
+                        >
+                          {shipment.client_name}
+                        </Typography>
+                        <Typography
+                          variant="caption"
+                          className="shipments-sidebar__eta-text"
+                        >
+                          ETA: {ShipmentHelpers.formatDate(shipment.eta)}
+                        </Typography>
+                      </Box>
                     </ListItemButton>
                   </ListItem>
                   {index < statusShipments.length - 1 && (
