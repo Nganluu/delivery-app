@@ -1,3 +1,5 @@
+import React, { useState } from "react";
+
 import {
   Accordion,
   AccordionDetails,
@@ -10,10 +12,10 @@ import {
   ListItemButton,
   Typography,
 } from "@mui/material";
-import React from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useAssignments } from "../../../hooks/useAssignments";
+import { AssignmentSearch } from "../index";
+import { useAssignmentsByLabel } from "../../../hooks/useAssignments";
 import { useStatuses } from "../../../hooks/useShipments";
 import type { Assignment } from "../../../services/types/assignment.types";
 import { ShipmentStatus } from "../../../services";
@@ -21,18 +23,19 @@ import "./AssignmentsSidebar.scss";
 
 const AssignmentsSidebar: React.FC = () => {
   const navigate = useNavigate();
-  const { assignments } = useAssignments();
+  const [keyword, setKeyword] = useState("");
+  const { assignments, isLoading } = useAssignmentsByLabel(keyword);
   const { statuses } = useStatuses();
 
   const filterShipmentsByStatus = (status: ShipmentStatus): Assignment[] => {
-      return assignments?.filter((shipment) => shipment.status === status);
-    };
+    return assignments?.filter((shipment) => shipment.status === status);
+  };
 
   const assignmentsByStatus = {
-     OPEN: filterShipmentsByStatus(ShipmentStatus.OPEN),
-     IN_TRANSIT: filterShipmentsByStatus(ShipmentStatus.IN_TRANSIT),
-     DELIVERED: filterShipmentsByStatus(ShipmentStatus.DELIVERED),
-   };
+    OPEN: filterShipmentsByStatus(ShipmentStatus.OPEN),
+    IN_TRANSIT: filterShipmentsByStatus(ShipmentStatus.IN_TRANSIT),
+    DELIVERED: filterShipmentsByStatus(ShipmentStatus.DELIVERED),
+  };
 
   const handleAssignmentClick = (assignmentId: string) => {
     navigate(`/assignment/${assignmentId}`);
@@ -55,6 +58,15 @@ const AssignmentsSidebar: React.FC = () => {
 
   return (
     <Box className="assignments-sidebar__container">
+      <Box sx={{ p: 2 }}>
+        <AssignmentSearch
+          keyword={keyword}
+          onKeywordChange={setKeyword}
+          isLoading={isLoading}
+          placeholder="Search assignments by label..."
+        />
+      </Box>
+
       {statuses?.map((status) => (
         <Accordion key={status.id} defaultExpanded disableGutters elevation={0}>
           <AccordionSummary className="assignments-sidebar__accordion">
@@ -71,37 +83,41 @@ const AssignmentsSidebar: React.FC = () => {
           </AccordionSummary>
           <AccordionDetails className="assignments-sidebar__accordion-details">
             <List className="assignments-sidebar__list">
-              {assignmentsByStatus[status.id as ShipmentStatus]?.map((assignment, index) => (
-                <React.Fragment key={assignment.id}>
-                  <ListItem disablePadding>
-                    <ListItemButton
-                      onClick={() =>
-                        assignment.id && handleAssignmentClick(assignment.id)
-                      }
-                      className="assignments-sidebar__list-item-button"
-                    >
-                      <Box
-                        component="span"
-                        className="assignments-sidebar__secondary-container"
+              {assignmentsByStatus[status.id as ShipmentStatus]?.map(
+                (assignment, index) => (
+                  <React.Fragment key={assignment.id}>
+                    <ListItem disablePadding>
+                      <ListItemButton
+                        onClick={() =>
+                          assignment.id && handleAssignmentClick(assignment.id)
+                        }
+                        className="assignments-sidebar__list-item-button"
                       >
-                        <Typography
-                          variant="body2"
-                          className="assignments-sidebar__client-text"
+                        <Box
+                          component="span"
+                          className="assignments-sidebar__secondary-container"
                         >
-                          {assignment.label}
-                        </Typography>
-                      </Box>
-                    </ListItemButton>
-                  </ListItem>
-                  {index < assignmentsByStatus[status.id as ShipmentStatus]?.length - 1 && (
-                    <Divider
-                      variant="inset"
-                      component="li"
-                      className="assignments-sidebar__divider"
-                    />
-                  )}
-                </React.Fragment>
-              ))}
+                          <Typography
+                            variant="body2"
+                            className="assignments-sidebar__client-text"
+                          >
+                            {assignment.label}
+                          </Typography>
+                        </Box>
+                      </ListItemButton>
+                    </ListItem>
+                    {index <
+                      assignmentsByStatus[status.id as ShipmentStatus]?.length -
+                        1 && (
+                      <Divider
+                        variant="inset"
+                        component="li"
+                        className="assignments-sidebar__divider"
+                      />
+                    )}
+                  </React.Fragment>
+                ),
+              )}
             </List>
           </AccordionDetails>
         </Accordion>

@@ -13,6 +13,16 @@ export class AssignmentService {
     return this.assignments.find((assignment) => assignment.id === id);
   }
 
+  static searchAssignmentsByLabel(keyword: string): Assignment[] {
+    if (!keyword.trim()) return this.assignments;
+
+    const normalizedKeyword = keyword.trim().toLowerCase();
+
+    return this.assignments.filter((assignment) =>
+      assignment.label.toLowerCase().includes(normalizedKeyword),
+    );
+  }
+
   static deleteAssignment(id: string): Assignment | undefined {
     const index = this.assignments.findIndex((assignment) => assignment.id === id);
 

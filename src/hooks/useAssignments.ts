@@ -5,6 +5,7 @@ import type { Assignment } from "../services/types/assignment.types";
 export const assignmentsKeys = {
   all: ["assignments"] as const,
   list: ["assignments", "list"] as const,
+  search: (keyword: string) => ["assignments", "search", keyword] as const,
   detail: (id: string) => ["assignments", "detail", id] as const,
 };
 
@@ -12,6 +13,19 @@ export const useAssignments = () => {
   const query = useQuery<Assignment[]>({
     queryKey: assignmentsKeys.list,
     queryFn: () => Promise.resolve(AssignmentService.getAllAssignments()),
+  });
+
+  return {
+    assignments: query.data ?? [],
+    ...query,
+  };
+};
+
+export const useAssignmentsByLabel = (keyword: string) => {
+  const query = useQuery<Assignment[]>({
+    queryKey: assignmentsKeys.search(keyword),
+    queryFn: () =>
+      Promise.resolve(AssignmentService.searchAssignmentsByLabel(keyword)),
   });
 
   return {
