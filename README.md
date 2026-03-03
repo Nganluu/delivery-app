@@ -39,3 +39,9 @@ A small React + TypeScript demo app for managing shipments and delivery assignme
    ```
 
 4. Open the URL printed in the terminal (typically http://localhost:5173) in your browser.
+
+## Notes
+
+- The assignments service (`src/services/assignmentService.ts`) currently simulates API calls by reading from `assignments.json`. This is a temporary implementation and can be updated later to call a real assignments API when it is available.
+
+
