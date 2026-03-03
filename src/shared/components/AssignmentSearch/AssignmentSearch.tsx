@@ -58,16 +58,16 @@ const AssignmentSearch: React.FC<AssignmentSearchProps> = ({
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
-              {isLoading ? (
-                <CircularProgress size={20} />
-              ) : (
-                <Search />
-              )}
+              {isLoading ? <CircularProgress size={20} /> : <Search />}
             </InputAdornment>
           ),
           endAdornment: searchTerm && (
             <InputAdornment position="end">
-              <IconButton onClick={handleClear} size="small" aria-label="Clear search">
+              <IconButton
+                onClick={handleClear}
+                size="small"
+                aria-label="Clear search"
+              >
                 <Clear />
               </IconButton>
             </InputAdornment>

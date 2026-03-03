@@ -21,16 +21,19 @@ A small React + TypeScript demo app for managing shipments and delivery assignme
 ## Getting Started
 
 1. Install dependencies:
+
    ```bash
    npm install
    ```
 
 2. Start the mock API server (in one terminal):
+
    ```bash
    npx json-server --watch shipments.json --port 3001
    ```
 
 3. Run the app (in another terminal):
+
    ```bash
    npm run dev
    ```

@@ -1,4 +1,12 @@
-import { Box, Chip, Divider, List, ListItem, ListItemText, Typography } from "@mui/material";
+import {
+  Box,
+  Chip,
+  Divider,
+  List,
+  ListItem,
+  ListItemText,
+  Typography,
+} from "@mui/material";
 import React from "react";
 
 import type { Assignment } from "../../services/types/assignment.types";

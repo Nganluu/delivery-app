@@ -66,3 +66,21 @@ export const useDeleteAssignment = () => {
     },
   });
 };
+
+export const useCreateAssignment = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (
+      payload: Pick<Assignment, "label" | "status"> &
+        Partial<Pick<Assignment, "clients">>,
+    ) => {
+      const result = AssignmentService.createAssignment(payload);
+      if (result) return Promise.resolve(result);
+      return Promise.reject(new Error("Failed to create assignment"));
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: assignmentsKeys.all });
+    },
+  });
+};

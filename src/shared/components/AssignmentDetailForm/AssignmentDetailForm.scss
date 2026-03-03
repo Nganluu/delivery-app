@@ -1,0 +1,40 @@
+.assignment-detail-form {
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__grid-container {
+    margin-top: 8px;
+  }
+
+  &__typography {
+    font-weight: 500;
+  }
+
+  &__text-field,
+  &__form-control {
+    width: 100%;
+
+    .MuiOutlinedInput-root {
+      border-radius: 100px;
+    }
+  }
+
+  &__select {
+    width: 100%;
+
+    .MuiOutlinedInput-root {
+      border-radius: 100px;
+    }
+
+    .MuiSelect-select {
+      text-align: left;
+    }
+  }
+
+  &__menu-item {
+    font-size: 14px;
+  }
+}

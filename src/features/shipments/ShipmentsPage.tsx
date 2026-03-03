@@ -5,7 +5,10 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ShipmentsLayout } from "../../layouts";
 import { ConfirmationModal } from "../../shared/components";
 import "./ShipmentsPage.scss";
-import { useDeleteShipmentById, useShipmentById } from "../../hooks/useShipments";
+import {
+  useDeleteShipmentById,
+  useShipmentById,
+} from "../../hooks/useShipments";
 import ShipmentDetail from "./ShipmentDetail";
 
 const ShipmentsPage: React.FC = () => {

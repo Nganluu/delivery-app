@@ -2,7 +2,13 @@ import { Box, Typography } from "@mui/material";
 import type { Icon, Map as LeafletMap } from "leaflet";
 import L from "leaflet";
 import React, { useEffect, useMemo, useRef } from "react";
-import { MapContainer, Marker, Polyline, Popup, TileLayer } from "react-leaflet";
+import {
+  MapContainer,
+  Marker,
+  Polyline,
+  Popup,
+  TileLayer,
+} from "react-leaflet";
 
 import type { Shipment } from "../../../services/types/shipment.types";
 import "leaflet/dist/leaflet.css";

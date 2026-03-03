@@ -66,9 +66,8 @@ export const useShipmentsByAssignmentId = (assignmentId: string) => {
     queryKey: ["shipments", "by-assignment", assignmentId],
     queryFn: async () => {
       if (!assignmentId) return [];
-      const result = await ShipmentService.getShipmentsByAssignmentId(
-        assignmentId,
-      );
+      const result =
+        await ShipmentService.getShipmentsByAssignmentId(assignmentId);
       return result ?? [];
     },
     enabled: Boolean(assignmentId),
@@ -79,7 +78,6 @@ export const useShipmentsByAssignmentId = (assignmentId: string) => {
     ...query,
   };
 };
-
 
 export const useDeleteShipmentById = () => {
   const queryClient = useQueryClient();

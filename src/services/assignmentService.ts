@@ -23,8 +23,25 @@ export class AssignmentService {
     );
   }
 
+  static createAssignment(
+    payload: Pick<Assignment, "label" | "status"> &
+      Partial<Pick<Assignment, "clients">>,
+  ): Assignment {
+    const newAssignment: Assignment = {
+      id: (this.assignments.length + 1).toString(),
+      shipment_count: 0,
+      clients: payload.clients ?? [],
+      ...payload,
+    };
+
+    this.assignments = [newAssignment, ...this.assignments];
+    return newAssignment;
+  }
+
   static deleteAssignment(id: string): Assignment | undefined {
-    const index = this.assignments.findIndex((assignment) => assignment.id === id);
+    const index = this.assignments.findIndex(
+      (assignment) => assignment.id === id,
+    );
 
     if (index === -1) return undefined;
 

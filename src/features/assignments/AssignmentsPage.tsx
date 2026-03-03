@@ -69,7 +69,6 @@ const AssignmentsPage = () => {
             height: "100%",
           }}
         >
-          {/* Left column: actions + assignment detail */}
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Box
               sx={{
@@ -79,7 +78,11 @@ const AssignmentsPage = () => {
                 mb: 2,
               }}
             >
-              <Button variant="outlined" size="small">
+              <Button
+                variant="outlined"
+                size="small"
+                onClick={() => navigate("/assignment/create")}
+              >
                 Create Assignment
               </Button>
               {shipments.length === 0 && (
@@ -126,6 +129,22 @@ const AssignmentsPage = () => {
     if (!id || !assignment) {
       return (
         <Box sx={{ p: 4 }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: 1,
+              mb: 2,
+            }}
+          >
+            <Button
+              variant="outlined"
+              size="small"
+              onClick={() => navigate("/assignment/create")}
+            >
+              Create Assignment
+            </Button>
+          </Box>
           <Typography variant="h6" gutterBottom>
             Assignments List
           </Typography>
