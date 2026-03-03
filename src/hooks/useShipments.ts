@@ -61,6 +61,26 @@ export const useShipmentById = (id: string | undefined) => {
   };
 };
 
+export const useShipmentsByAssignmentId = (assignmentId: string) => {
+  const query = useQuery<Shipment[]>({
+    queryKey: ["shipments", "by-assignment", assignmentId],
+    queryFn: async () => {
+      if (!assignmentId) return [];
+      const result = await ShipmentService.getShipmentsByAssignmentId(
+        assignmentId,
+      );
+      return result ?? [];
+    },
+    enabled: Boolean(assignmentId),
+  });
+
+  return {
+    shipments: query.data ?? [],
+    ...query,
+  };
+};
+
+
 export const useDeleteShipmentById = () => {
   const queryClient = useQueryClient();
 

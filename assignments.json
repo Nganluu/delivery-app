@@ -1,35 +1,35 @@
 {
   "assignments": [
     {
-      "id": "asm_001",
+      "id": "as_001",
       "label": "LAX-581-250521-1",
       "status": "IN_TRANSIT",
       "clients": ["DHL", "CargoTrans"],
       "shipment_count": 2
     },
     {
-      "id": "asm_002",
+      "id": "as_002",
       "label": "JFK-581-250522-2",
       "status": "DELIVERED",
       "clients": ["ShipCo", "Logix"],
       "shipment_count": 2
     },
     {
-      "id": "asm_003",
+      "id": "as_003",
       "label": "SFO-581-250523-3",
       "status": "OPEN",
       "clients": ["Oceanic"],
       "shipment_count": 1
     },
     {
-      "id": "asm_004",
+      "id": "as_004",
       "label": "SEA-581-250524-4",
       "status": "IN_TRANSIT",
       "clients": [],
       "shipment_count": 0
     },
     {
-      "id": "asm_005",
+      "id": "as_005",
       "label": "EWR-581-250525-5",
       "status": "DELIVERED",
       "clients": [],

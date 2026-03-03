@@ -67,6 +67,23 @@ export class ShipmentService {
     }
   }
 
+  static async getShipmentsByAssignmentId(
+    assignmentId: string,
+  ): Promise<Shipment[] | undefined> {
+    try {
+      const params = {
+        [`assignment_id:eq`]: `${assignmentId}`,
+      };
+      const response = await api.get(API_ROUTES.SHIPMENTS.BASE, { params });
+      return response.data;
+    } catch (error) {
+      logger.error("Error fetching shipments by assignment ID:", error);
+      return this.shipments.filter(
+        (shipment) => shipment.assignment_id === assignmentId,
+      );
+    }
+  }
+
   static async createShipment(
     shipmentData: Shipment,
   ): Promise<Shipment | undefined> {

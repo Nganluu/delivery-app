@@ -1,16 +1,12 @@
+import { Box, Button, CircularProgress, Typography } from "@mui/material";
 import React, { useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { Box, Typography, Button, CircularProgress } from "@mui/material";
+import { Link, useNavigate, useParams } from "react-router-dom";
+
 import { ShipmentsLayout } from "../../layouts";
-import { ShipmentDetailForm, ConfirmationModal } from "../../shared/components";
+import { ConfirmationModal } from "../../shared/components";
 import "./ShipmentsPage.scss";
-import { logger } from "../../shared/utils";
-import {
-  useShipmentById,
-  useDeleteShipmentById,
-  useEditShipment,
-} from "../../hooks/useShipments";
-import { formatShipmentFormData } from "../../shared/utils/shipmentHelpers";
+import { useDeleteShipmentById, useShipmentById } from "../../hooks/useShipments";
+import ShipmentDetail from "./ShipmentDetail";
 
 const ShipmentsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -23,25 +19,6 @@ const ShipmentsPage: React.FC = () => {
 
   const { mutate: deleteShipment, isPending: isDeleting } =
     useDeleteShipmentById();
-  const { mutate: editShipment } = useEditShipment();
-
-  const handleFormSubmit = (data: any) => {
-    logger.log("Updating shipment:", data);
-    const formattedData = formatShipmentFormData(data);
-    if (!id) return;
-    editShipment(
-      { id, data: formattedData },
-      {
-        onSuccess: (updated) => {
-          logger.log("Shipment updated successfully:", updated);
-          navigate(`/shipment/${updated.id}`);
-        },
-        onError: () => {
-          setIsErrorModalOpen(true);
-        },
-      },
-    );
-  };
 
   const handleCreateShipment = () => {
     navigate("/shipment/create");
@@ -140,22 +117,8 @@ const ShipmentsPage: React.FC = () => {
         onCancel={() => setIsErrorModalOpen(false)}
         onConfirm={() => setIsErrorModalOpen(false)}
       />
-      {shipment ? (
-        <Box className="shipments-page__content">
-          <Typography variant="h6" gutterBottom>
-            Shipment Information
-          </Typography>
-          <ShipmentDetailForm
-            onSubmit={handleFormSubmit}
-            shipment={shipment}
-            disabledFields={{
-              warehouseId: true,
-              arrivalDate: true,
-              clientName: true,
-              label: true,
-            }}
-          />
-        </Box>
+      {id ? (
+        <ShipmentDetail id={id} />
       ) : (
         <Box className="shipments-page__empty-state">
           <Typography

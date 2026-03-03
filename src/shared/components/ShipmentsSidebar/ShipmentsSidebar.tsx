@@ -1,23 +1,24 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Box,
-  Typography,
+  Chip,
+  Divider,
   List,
   ListItem,
   ListItemButton,
-  Chip,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Divider,
   Pagination,
+  Typography,
 } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import { useShipments } from "../../../hooks/useShipments";
 import type { Shipment } from "../../../services/types/shipment.types";
 import { ShipmentStatus } from "../../../services";
 import { ShipmentHelpers } from "../../utils";
 import ShipmentSearch from "../ShipmentSearch";
-import { useShipments } from "../../../hooks/useShipments";
 import "./ShipmentsSidebar.scss";
 
 const ShipmentsSidebar: React.FC = () => {

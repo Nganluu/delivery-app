@@ -4,3 +4,5 @@ export { default as ShipmentDetailForm } from "./ShipmentDetailForm";
 export { default as ShipmentSearch } from "./ShipmentSearch";
 export { default as ShipmentsSidebar } from "./ShipmentsSidebar";
 export { default as AssignmentsSidebar } from "./AssignmentsSidebar/index";
+export { default as AssignmentShipmentsMap } from "./AssignmentShipmentsMap/index";
+

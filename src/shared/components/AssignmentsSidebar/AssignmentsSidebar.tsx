@@ -1,22 +1,23 @@
-import React, { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Box,
-  Typography,
+  Chip,
+  Divider,
   List,
   ListItem,
   ListItemButton,
-  Chip,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Divider,
+  Typography,
 } from "@mui/material";
+import React from "react";
+import { useNavigate } from "react-router-dom";
+
 import { useAssignments } from "../../../hooks/useAssignments";
-import type { Assignment } from "../../../services/types/assignment.types";
-import "./AssignmentsSidebar.scss";
 import { useStatuses } from "../../../hooks/useShipments";
+import type { Assignment } from "../../../services/types/assignment.types";
 import { ShipmentStatus } from "../../../services";
+import "./AssignmentsSidebar.scss";
 
 const AssignmentsSidebar: React.FC = () => {
   const navigate = useNavigate();
