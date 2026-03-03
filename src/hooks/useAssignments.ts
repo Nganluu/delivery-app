@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AssignmentService } from "../services";
 import type { Assignment } from "../services/types/assignment.types";
 
@@ -36,4 +36,19 @@ export const useAssignmentById = (id: string | undefined) => {
     assignment: query.data,
     ...query,
   };
+};
+
+export const useDeleteAssignment = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const result = AssignmentService.deleteAssignment(id);
+      if (result) return Promise.resolve(result);
+      return Promise.reject(new Error("Failed to delete assignment"));
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: assignmentsKeys.all });
+    },
+  });
 };

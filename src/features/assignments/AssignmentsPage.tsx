@@ -1,21 +1,34 @@
-import { Box, CircularProgress, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { MainLayout, SidebarLayout } from "../../layouts";
-import { useAssignmentById } from "../../hooks/useAssignments";
+import {
+  useAssignmentById,
+  useDeleteAssignment,
+} from "../../hooks/useAssignments";
 import { useShipmentsByAssignmentId } from "../../hooks/useShipments";
 import type { Shipment } from "../../services";
-import { AssignmentShipmentsMap, AssignmentsSidebar } from "../../shared/components";
+import {
+  AssignmentShipmentsMap,
+  AssignmentsSidebar,
+  ConfirmationModal,
+} from "../../shared/components";
 import AssignmentDetail from "./AssignmentDetailPage";
 import ShipmentInformation from "./ShipmentInformation";
+import { logger } from "../../shared/utils";
 
 const AssignmentsPage = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { assignment, isLoading: isAssignmentLoading } = useAssignmentById(id);
   const { shipments, isLoading: isShipmentsLoading } =
     useShipmentsByAssignmentId(id ?? "");
   const [activeShipment, setActiveShipment] = useState<Shipment | null>(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+
+  const { mutateAsync: deleteAssignment, isPending: isDeleting } =
+    useDeleteAssignment();
 
   const isLoading = isAssignmentLoading || isShipmentsLoading;
 
@@ -25,19 +38,28 @@ const AssignmentsPage = () => {
     }
   }, [shipments]);
 
-  return (
-    <MainLayout
-      sidebar={
-        <SidebarLayout title="Assignments" subtitle="Assignments list">
-          <AssignmentsSidebar />
-        </SidebarLayout>
-      }
-    >
-      {isLoading ? (
+  const handleConfirmDelete = async () => {
+    if (!id) return;
+    try {
+      await deleteAssignment(id);
+      setIsDeleteModalOpen(false);
+      navigate("/assignment");
+    } catch (e) {
+      logger.error("Failed to delete assignment", e);
+    }
+  };
+
+  const mainContent = () => {
+    if (isLoading) {
+      return (
         <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
           <CircularProgress size={24} />
         </Box>
-      ) : id && assignment ? (
+      );
+    }
+
+    if (id && assignment) {
+      return (
         <Box
           sx={{
             display: "flex",
@@ -47,7 +69,31 @@ const AssignmentsPage = () => {
             height: "100%",
           }}
         >
+          {/* Left column: actions + assignment detail */}
           <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: 1,
+                mb: 2,
+              }}
+            >
+              <Button variant="outlined" size="small">
+                Create Assignment
+              </Button>
+              {shipments.length === 0 && (
+                <Button
+                  variant="outlined"
+                  color="error"
+                  size="small"
+                  onClick={() => setIsDeleteModalOpen(true)}
+                >
+                  Delete Assignment
+                </Button>
+              )}
+            </Box>
+
             <AssignmentDetail
               assignment={assignment}
               shipments={shipments}
@@ -55,14 +101,16 @@ const AssignmentsPage = () => {
               activeShipment={activeShipment}
             />
           </Box>
-          <Box
-            sx={{
-              flex: 1,
-              minWidth: 0,
-              display: "flex",
-              flexDirection: "column",
-              gap: 2,
-            }}
+
+          {shipments.length > 0 && (
+            <Box
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+              }}
             >
               <ShipmentInformation shipment={activeShipment} />
               <AssignmentShipmentsMap
@@ -70,8 +118,13 @@ const AssignmentsPage = () => {
                 activeShipment={activeShipment}
               />
             </Box>
+          )}
         </Box>
-      ) : (
+      );
+    }
+
+    if (!id || !assignment) {
+      return (
         <Box sx={{ p: 4 }}>
           <Typography variant="h6" gutterBottom>
             Assignments List
@@ -80,7 +133,31 @@ const AssignmentsPage = () => {
             Choose an assignment from the sidebar to view detail
           </Typography>
         </Box>
-      )}
+      );
+    }
+  };
+
+  return (
+    <MainLayout
+      sidebar={
+        <SidebarLayout title="Assignments" subtitle="Assignments list">
+          <AssignmentsSidebar />
+        </SidebarLayout>
+      }
+    >
+      {mainContent()}
+
+      <ConfirmationModal
+        open={isDeleteModalOpen}
+        title="Delete assignment"
+        content="Are you sure you want to delete this assignment? This action cannot be undone."
+        confirmText="Delete"
+        confirmColor="error"
+        loading={isDeleting}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onCancel={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+      />
     </MainLayout>
   );
 };
